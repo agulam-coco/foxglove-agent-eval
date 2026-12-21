@@ -123,6 +123,9 @@ def check_frozen(cfg, eval_dir, arms):
     for arm, want in (cfg.get("frozen_arms") or {}).items():
         if arm not in arms:
             continue
+        if want.get("source_url") and not (eval_dir / cfg["arms"][arm]).exists():
+            sys.exit(f"arm {arm!r}: {cfg['arms'][arm]} is missing. Download it and its pages first:\n"
+                     f"  python3 evals/harness/fetch_docs.py {eval_dir.parent.name}")
         got = sha256(eval_dir / cfg["arms"][arm])
         if got != want["sha256"]:
             sys.exit(f"arm {arm!r} was frozen at {want['sha256'][:12]} but {cfg['arms'][arm]} "
@@ -145,7 +148,7 @@ def check_frozen(cfg, eval_dir, arms):
 
 
 def arm_hashes(cfg, eval_dir):
-    return {a: (sha256(eval_dir / f) if f else None) for a, f in cfg["arms"].items()}
+    return {a: (sha256(eval_dir / f) if f and (eval_dir / f).exists() else None) for a, f in cfg["arms"].items()}
 
 
 def copy_fixtures(task, eval_dir, dest):

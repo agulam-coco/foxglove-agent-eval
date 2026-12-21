@@ -42,6 +42,9 @@
       "sha256": "8640cb4c579b4caee431ee4edd31e26f4e311ba252a5a99d76fd229a116403d9",
       "version": "v2",
       "frozen": "2026-12-20",
+      "source_url": "https://docs.foxglove.dev/docs/agents/coding-agents.md",
+      "source_fetched": "2026-12-20",
+      "added_first_line": "Local copies of the linked Foxglove docs pages are in ./docs/, named by URL path.",
       "source": "https://docs.foxglove.dev/docs/agents/coding-agents.md fetched 2026-12-20, unedited, plus one added first line: \"Local copies of the linked Foxglove docs pages are in ./docs/, named by URL path.\"",
       "pages_rule": "every page linked from the SDK rows of coding-agents.md (Instrument a program; Install the SDK, log messages, or check message types; Convert unsupported files to MCAP), as the .md copy, unedited, with a one-line source header",
       "pages": [
