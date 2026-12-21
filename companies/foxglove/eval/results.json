@@ -1,0 +1,1296 @@
+{
+  "company": "foxglove",
+  "question": "How often does a coding agent write working Foxglove Python SDK code, and do Foxglove's agent docs or a skill file change that?",
+  "written": "2026-12-20",
+  "model": "claude-sonnet-5-5",
+  "claude_code": "2.1.353 (Claude Code)",
+  "sdk": [
+    "foxglove-sdk==0.34.0"
+  ],
+  "agent_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash"
+  ],
+  "arms": {
+    "plain": {
+      "file": null,
+      "sha256": null,
+      "version": null
+    },
+    "docs": {
+      "file": "arms/docs.md",
+      "sha256": "8640cb4c579b4caee431ee4edd31e26f4e311ba252a5a99d76fd229a116403d9",
+      "version": "v2"
+    },
+    "skill": {
+      "file": "arms/skill.md",
+      "sha256": "98dc5f13b5b83574e7fa0d43e2f7c83d2a00da5e22f744b28d5dece4fdc6625c",
+      "version": "v1"
+    }
+  },
+  "runs": [
+    {
+      "label": "full-workflows",
+      "dir": "runs/full-workflows-20261220-1808",
+      "tier": "workflows",
+      "tries": 3,
+      "started": "2026-12-20T21:11:45",
+      "finished": "2026-12-20T21:45:27",
+      "trials": 90,
+      "cost_usd": 9.8081,
+      "stopped_early": null
+    },
+    {
+      "label": "full-basics",
+      "dir": "runs/full-basics-20261220-2147",
+      "tier": "basics",
+      "tries": 1,
+      "started": "2026-12-20T21:47:05",
+      "finished": "2026-12-20T22:06:36",
+      "trials": 60,
+      "cost_usd": 4.086,
+      "stopped_early": null
+    }
+  ],
+  "total_cost_usd": 13.8941,
+  "caveats": [
+    "The task contract tells agents not to ask questions, so the docs page's \"ask the user first\" advice wasn't tested.",
+    "Tasks state requirements explicitly, so this measures whether agents can implement a specified job with the SDK, not whether they'd know what a robotics user needs.",
+    "Basics-tier skill numbers are tuned on this tier (skill.md v1 was tuned on basics, then frozen before the workflows tier was written).",
+    "A difference is called real only if an exact sign test across tasks (paired with plain) gives p < 0.05.",
+    "Bash runs sandboxed with no web access, and no arm has WebFetch or WebSearch; the docs arm reads frozen local copies of the SDK pages linked from coding-agents.md.",
+    "The w08 checker was fixed mid-eval and w08 was regraded.",
+    "The first workflows run was aborted because of leftover test servers.",
+    "4 trials were rejected for the usage limit and rerun."
+  ],
+  "headline": {
+    "tier": "workflows",
+    "tasks": 10,
+    "trials": 90,
+    "arms": {
+      "plain": {
+        "passed": 30,
+        "valid_trials": 30,
+        "excluded_trials": 0,
+        "pass_rate": 1.0,
+        "timeouts": 0,
+        "cost_usd": 3.0911,
+        "median_cost_usd": 0.10288744999999999,
+        "median_wall_s": 25.75,
+        "median_turns": 4.0,
+        "unpriced_trials": 0
+      },
+      "docs": {
+        "passed": 30,
+        "valid_trials": 30,
+        "excluded_trials": 0,
+        "pass_rate": 1.0,
+        "timeouts": 0,
+        "cost_usd": 3.8784,
+        "median_cost_usd": 0.12336015,
+        "median_wall_s": 24.65,
+        "median_turns": 6.0,
+        "unpriced_trials": 0
+      },
+      "skill": {
+        "passed": 30,
+        "valid_trials": 30,
+        "excluded_trials": 0,
+        "pass_rate": 1.0,
+        "timeouts": 0,
+        "cost_usd": 2.8386,
+        "median_cost_usd": 0.08944930000000001,
+        "median_wall_s": 19.2,
+        "median_turns": 3.0,
+        "unpriced_trials": 0
+      }
+    },
+    "vs_plain": {
+      "docs": {
+        "pass_rate_diff_by_task": {
+          "w01": 0.0,
+          "w02": 0.0,
+          "w03": 0.0,
+          "w04": 0.0,
+          "w05": 0.0,
+          "w06": 0.0,
+          "w07": 0.0,
+          "w08": 0.0,
+          "w09": 0.0,
+          "w10": 0.0
+        },
+        "pass_sign_test": {
+          "better_or_higher": 0,
+          "worse_or_lower": 0,
+          "ties": 10,
+          "p": 1.0
+        },
+        "median_cost_diff": 0.0262,
+        "cost_sign_test": {
+          "better_or_higher": 10,
+          "worse_or_lower": 0,
+          "ties": 0,
+          "p": 0.002
+        },
+        "median_time_diff": 2.75,
+        "time_sign_test": {
+          "better_or_higher": 6,
+          "worse_or_lower": 4,
+          "ties": 0,
+          "p": 0.7539
+        },
+        "median_turns_diff": 2.0,
+        "turns_sign_test": {
+          "better_or_higher": 6,
+          "worse_or_lower": 0,
+          "ties": 4,
+          "p": 0.0312
+        },
+        "real_difference": [
+          "cost",
+          "turns"
+        ]
+      },
+      "skill": {
+        "pass_rate_diff_by_task": {
+          "w01": 0.0,
+          "w02": 0.0,
+          "w03": 0.0,
+          "w04": 0.0,
+          "w05": 0.0,
+          "w06": 0.0,
+          "w07": 0.0,
+          "w08": 0.0,
+          "w09": 0.0,
+          "w10": 0.0
+        },
+        "pass_sign_test": {
+          "better_or_higher": 0,
+          "worse_or_lower": 0,
+          "ties": 10,
+          "p": 1.0
+        },
+        "median_cost_diff": -0.00175,
+        "cost_sign_test": {
+          "better_or_higher": 3,
+          "worse_or_lower": 7,
+          "ties": 0,
+          "p": 0.3438
+        },
+        "median_time_diff": -3.0,
+        "time_sign_test": {
+          "better_or_higher": 2,
+          "worse_or_lower": 8,
+          "ties": 0,
+          "p": 0.1094
+        },
+        "median_turns_diff": -1.0,
+        "turns_sign_test": {
+          "better_or_higher": 2,
+          "worse_or_lower": 6,
+          "ties": 2,
+          "p": 0.2891
+        },
+        "real_difference": []
+      }
+    },
+    "per_task": {
+      "w01": {
+        "plain": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0942482,
+          "median_wall_s": 19.9,
+          "median_turns": 3
+        },
+        "docs": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.1125469,
+          "median_wall_s": 23.0,
+          "median_turns": 6
+        },
+        "skill": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0753165,
+          "median_wall_s": 17.5,
+          "median_turns": 3
+        }
+      },
+      "w02": {
+        "plain": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.08046139999999999,
+          "median_wall_s": 22.8,
+          "median_turns": 5
+        },
+        "docs": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0969615,
+          "median_wall_s": 19.5,
+          "median_turns": 5
+        },
+        "skill": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.07923530000000001,
+          "median_wall_s": 15.6,
+          "median_turns": 3
+        }
+      },
+      "w03": {
+        "plain": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.10014630000000001,
+          "median_wall_s": 26.1,
+          "median_turns": 5
+        },
+        "docs": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.126858,
+          "median_wall_s": 23.8,
+          "median_turns": 5
+        },
+        "skill": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0942965,
+          "median_wall_s": 19.2,
+          "median_turns": 3
+        }
+      },
+      "w04": {
+        "plain": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0984982,
+          "median_wall_s": 32.3,
+          "median_turns": 4
+        },
+        "docs": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.1571239,
+          "median_wall_s": 43.4,
+          "median_turns": 7
+        },
+        "skill": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.11343040000000001,
+          "median_wall_s": 37.2,
+          "median_turns": 4
+        }
+      },
+      "w05": {
+        "plain": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.084351,
+          "median_wall_s": 23.8,
+          "median_turns": 6
+        },
+        "docs": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.1114027,
+          "median_wall_s": 21.2,
+          "median_turns": 6
+        },
+        "skill": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.08624190000000001,
+          "median_wall_s": 18.8,
+          "median_turns": 3
+        }
+      },
+      "w06": {
+        "plain": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.1480255,
+          "median_wall_s": 38.0,
+          "median_turns": 5
+        },
+        "docs": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.151689,
+          "median_wall_s": 46.0,
+          "median_turns": 7
+        },
+        "skill": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0996087,
+          "median_wall_s": 34.4,
+          "median_turns": 4
+        }
+      },
+      "w07": {
+        "plain": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.1072955,
+          "median_wall_s": 37.6,
+          "median_turns": 3
+        },
+        "docs": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.17357659999999997,
+          "median_wall_s": 49.1,
+          "median_turns": 8
+        },
+        "skill": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.10513330000000001,
+          "median_wall_s": 35.6,
+          "median_turns": 4
+        }
+      },
+      "w08": {
+        "plain": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.11272659999999998,
+          "median_wall_s": 46.3,
+          "median_turns": 3
+        },
+        "docs": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.1384618,
+          "median_wall_s": 48.7,
+          "median_turns": 7
+        },
+        "skill": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.1439982,
+          "median_wall_s": 47.5,
+          "median_turns": 4
+        }
+      },
+      "w09": {
+        "plain": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.10488049999999999,
+          "median_wall_s": 22.2,
+          "median_turns": 5
+        },
+        "docs": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.10516419999999999,
+          "median_wall_s": 19.1,
+          "median_turns": 5
+        },
+        "skill": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.07527740000000001,
+          "median_wall_s": 17.6,
+          "median_turns": 3
+        }
+      },
+      "w10": {
+        "plain": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0720232,
+          "median_wall_s": 16.3,
+          "median_turns": 4
+        },
+        "docs": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.1154626,
+          "median_wall_s": 23.1,
+          "median_turns": 6
+        },
+        "skill": {
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0707067,
+          "median_wall_s": 15.5,
+          "median_turns": 3
+        }
+      }
+    }
+  },
+  "basics": {
+    "tasks": 20,
+    "trials": 60,
+    "arms": {
+      "plain": {
+        "passed": 20,
+        "valid_trials": 20,
+        "excluded_trials": 0,
+        "pass_rate": 1.0,
+        "timeouts": 0,
+        "cost_usd": 1.1121,
+        "median_cost_usd": 0.05070795,
+        "median_wall_s": 13.600000000000001,
+        "median_turns": 3.0,
+        "unpriced_trials": 0
+      },
+      "docs": {
+        "passed": 20,
+        "valid_trials": 20,
+        "excluded_trials": 0,
+        "pass_rate": 1.0,
+        "timeouts": 0,
+        "cost_usd": 1.8054,
+        "median_cost_usd": 0.0882107,
+        "median_wall_s": 16.85,
+        "median_turns": 4.0,
+        "unpriced_trials": 0
+      },
+      "skill": {
+        "passed": 20,
+        "valid_trials": 20,
+        "excluded_trials": 0,
+        "pass_rate": 1.0,
+        "timeouts": 0,
+        "cost_usd": 1.1685,
+        "median_cost_usd": 0.05194965,
+        "median_wall_s": 10.850000000000001,
+        "median_turns": 3.0,
+        "unpriced_trials": 0,
+        "label": "tuned on this tier"
+      }
+    },
+    "vs_plain": {
+      "docs": {
+        "pass_rate_diff_by_task": {
+          "t01": 0.0,
+          "t02": 0.0,
+          "t03": 0.0,
+          "t04": 0.0,
+          "t05": 0.0,
+          "t06": 0.0,
+          "t07": 0.0,
+          "t08": 0.0,
+          "t09": 0.0,
+          "t10": 0.0,
+          "t11": 0.0,
+          "t12": 0.0,
+          "t13": 0.0,
+          "t14": 0.0,
+          "t15": 0.0,
+          "t16": 0.0,
+          "t17": 0.0,
+          "t18": 0.0,
+          "t19": 0.0,
+          "t20": 0.0
+        },
+        "pass_sign_test": {
+          "better_or_higher": 0,
+          "worse_or_lower": 0,
+          "ties": 20,
+          "p": 1.0
+        },
+        "median_cost_diff": 0.03345,
+        "cost_sign_test": {
+          "better_or_higher": 20,
+          "worse_or_lower": 0,
+          "ties": 0,
+          "p": 0.0
+        },
+        "median_time_diff": 3.65,
+        "time_sign_test": {
+          "better_or_higher": 16,
+          "worse_or_lower": 4,
+          "ties": 0,
+          "p": 0.0118
+        },
+        "median_turns_diff": 1.0,
+        "turns_sign_test": {
+          "better_or_higher": 12,
+          "worse_or_lower": 0,
+          "ties": 8,
+          "p": 0.0005
+        },
+        "real_difference": [
+          "cost",
+          "time",
+          "turns"
+        ]
+      },
+      "skill": {
+        "pass_rate_diff_by_task": {
+          "t01": 0.0,
+          "t02": 0.0,
+          "t03": 0.0,
+          "t04": 0.0,
+          "t05": 0.0,
+          "t06": 0.0,
+          "t07": 0.0,
+          "t08": 0.0,
+          "t09": 0.0,
+          "t10": 0.0,
+          "t11": 0.0,
+          "t12": 0.0,
+          "t13": 0.0,
+          "t14": 0.0,
+          "t15": 0.0,
+          "t16": 0.0,
+          "t17": 0.0,
+          "t18": 0.0,
+          "t19": 0.0,
+          "t20": 0.0
+        },
+        "pass_sign_test": {
+          "better_or_higher": 0,
+          "worse_or_lower": 0,
+          "ties": 20,
+          "p": 1.0
+        },
+        "median_cost_diff": 0.00445,
+        "cost_sign_test": {
+          "better_or_higher": 16,
+          "worse_or_lower": 4,
+          "ties": 0,
+          "p": 0.0118
+        },
+        "median_time_diff": -2.25,
+        "time_sign_test": {
+          "better_or_higher": 6,
+          "worse_or_lower": 14,
+          "ties": 0,
+          "p": 0.1153
+        },
+        "median_turns_diff": -0.5,
+        "turns_sign_test": {
+          "better_or_higher": 2,
+          "worse_or_lower": 10,
+          "ties": 8,
+          "p": 0.0386
+        },
+        "real_difference": [
+          "cost",
+          "turns"
+        ],
+        "label": "tuned on this tier"
+      }
+    },
+    "per_task": {
+      "t01": {
+        "plain": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0503484,
+          "median_wall_s": 13.9,
+          "median_turns": 4
+        },
+        "docs": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0773489,
+          "median_wall_s": 14.4,
+          "median_turns": 4
+        },
+        "skill": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0526398,
+          "median_wall_s": 10.8,
+          "median_turns": 3
+        }
+      },
+      "t02": {
+        "plain": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.05166910000000001,
+          "median_wall_s": 11.0,
+          "median_turns": 3
+        },
+        "docs": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.1016663,
+          "median_wall_s": 18.0,
+          "median_turns": 5
+        },
+        "skill": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.05679669999999999,
+          "median_wall_s": 11.6,
+          "median_turns": 4
+        }
+      },
+      "t03": {
+        "plain": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0447231,
+          "median_wall_s": 9.8,
+          "median_turns": 3
+        },
+        "docs": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0846127,
+          "median_wall_s": 13.3,
+          "median_turns": 4
+        },
+        "skill": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.045401,
+          "median_wall_s": 7.6,
+          "median_turns": 3
+        }
+      },
+      "t04": {
+        "plain": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0340496,
+          "median_wall_s": 8.0,
+          "median_turns": 3
+        },
+        "docs": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0463383,
+          "median_wall_s": 7.8,
+          "median_turns": 3
+        },
+        "skill": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.043302499999999994,
+          "median_wall_s": 5.7,
+          "median_turns": 2
+        }
+      },
+      "t05": {
+        "plain": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.046889799999999995,
+          "median_wall_s": 11.0,
+          "median_turns": 4
+        },
+        "docs": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.075932,
+          "median_wall_s": 15.3,
+          "median_turns": 4
+        },
+        "skill": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0498809,
+          "median_wall_s": 8.7,
+          "median_turns": 3
+        }
+      },
+      "t06": {
+        "plain": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0454853,
+          "median_wall_s": 11.4,
+          "median_turns": 3
+        },
+        "docs": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0786794,
+          "median_wall_s": 13.8,
+          "median_turns": 4
+        },
+        "skill": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0547436,
+          "median_wall_s": 11.6,
+          "median_turns": 3
+        }
+      },
+      "t07": {
+        "plain": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0444027,
+          "median_wall_s": 12.1,
+          "median_turns": 3
+        },
+        "docs": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.1197675,
+          "median_wall_s": 15.9,
+          "median_turns": 4
+        },
+        "skill": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.043879,
+          "median_wall_s": 7.7,
+          "median_turns": 2
+        }
+      },
+      "t08": {
+        "plain": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.052406799999999996,
+          "median_wall_s": 13.3,
+          "median_turns": 4
+        },
+        "docs": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.09854959999999999,
+          "median_wall_s": 23.5,
+          "median_turns": 6
+        },
+        "skill": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.06798270000000001,
+          "median_wall_s": 14.1,
+          "median_turns": 4
+        }
+      },
+      "t09": {
+        "plain": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.09237709999999999,
+          "median_wall_s": 16.2,
+          "median_turns": 4
+        },
+        "docs": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0969532,
+          "median_wall_s": 25.0,
+          "median_turns": 8
+        },
+        "skill": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0424094,
+          "median_wall_s": 8.6,
+          "median_turns": 2
+        }
+      },
+      "t10": {
+        "plain": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0433862,
+          "median_wall_s": 11.9,
+          "median_turns": 3
+        },
+        "docs": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0993914,
+          "median_wall_s": 17.2,
+          "median_turns": 5
+        },
+        "skill": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.044818000000000004,
+          "median_wall_s": 7.2,
+          "median_turns": 2
+        }
+      },
+      "t11": {
+        "plain": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.06237190000000001,
+          "median_wall_s": 14.7,
+          "median_turns": 4
+        },
+        "docs": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0688549,
+          "median_wall_s": 12.4,
+          "median_turns": 4
+        },
+        "skill": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.04604509999999999,
+          "median_wall_s": 8.5,
+          "median_turns": 2
+        }
+      },
+      "t12": {
+        "plain": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.043491999999999996,
+          "median_wall_s": 10.3,
+          "median_turns": 3
+        },
+        "docs": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.09180870000000001,
+          "median_wall_s": 15.8,
+          "median_turns": 5
+        },
+        "skill": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.04821980000000001,
+          "median_wall_s": 8.5,
+          "median_turns": 3
+        }
+      },
+      "t13": {
+        "plain": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.046437400000000004,
+          "median_wall_s": 10.3,
+          "median_turns": 3
+        },
+        "docs": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0576551,
+          "median_wall_s": 10.8,
+          "median_turns": 3
+        },
+        "skill": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0448348,
+          "median_wall_s": 7.1,
+          "median_turns": 2
+        }
+      },
+      "t14": {
+        "plain": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0754592,
+          "median_wall_s": 20.9,
+          "median_turns": 3
+        },
+        "docs": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.1291238,
+          "median_wall_s": 24.8,
+          "median_turns": 4
+        },
+        "skill": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.089005,
+          "median_wall_s": 27.6,
+          "median_turns": 4
+        }
+      },
+      "t15": {
+        "plain": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.047104400000000005,
+          "median_wall_s": 16.4,
+          "median_turns": 3
+        },
+        "docs": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0686467,
+          "median_wall_s": 17.6,
+          "median_turns": 4
+        },
+        "skill": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0512595,
+          "median_wall_s": 10.9,
+          "median_turns": 3
+        }
+      },
+      "t16": {
+        "plain": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.05410530000000001,
+          "median_wall_s": 17.8,
+          "median_turns": 3
+        },
+        "docs": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0627207,
+          "median_wall_s": 16.6,
+          "median_turns": 3
+        },
+        "skill": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0620029,
+          "median_wall_s": 16.1,
+          "median_turns": 3
+        }
+      },
+      "t17": {
+        "plain": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.051067499999999995,
+          "median_wall_s": 14.7,
+          "median_turns": 3
+        },
+        "docs": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.06656719999999999,
+          "median_wall_s": 17.1,
+          "median_turns": 3
+        },
+        "skill": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.05887680000000001,
+          "median_wall_s": 15.5,
+          "median_turns": 2
+        }
+      },
+      "t18": {
+        "plain": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.062473600000000004,
+          "median_wall_s": 16.7,
+          "median_turns": 3
+        },
+        "docs": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.1146863,
+          "median_wall_s": 24.3,
+          "median_turns": 7
+        },
+        "skill": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0773866,
+          "median_wall_s": 18.6,
+          "median_turns": 3
+        }
+      },
+      "t19": {
+        "plain": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0967952,
+          "median_wall_s": 31.4,
+          "median_turns": 4
+        },
+        "docs": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.13048479999999998,
+          "median_wall_s": 24.6,
+          "median_turns": 4
+        },
+        "skill": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.11845320000000001,
+          "median_wall_s": 20.3,
+          "median_turns": 3
+        }
+      },
+      "t20": {
+        "plain": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.06703880000000001,
+          "median_wall_s": 21.4,
+          "median_turns": 3
+        },
+        "docs": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.13565670000000002,
+          "median_wall_s": 26.8,
+          "median_turns": 6
+        },
+        "skill": {
+          "results": [
+            "pass"
+          ],
+          "failures": [],
+          "median_cost_usd": 0.0705721,
+          "median_wall_s": 19.4,
+          "median_turns": 3
+        }
+      }
+    }
+  },
+  "failure_modes": [],
+  "excluded_trials": [],
+  "timeouts": []
+}

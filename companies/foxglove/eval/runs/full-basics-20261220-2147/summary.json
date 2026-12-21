@@ -1,0 +1,4902 @@
+{
+  "company": "foxglove",
+  "label": "full-basics",
+  "tier": "basics",
+  "model": "claude-sonnet-5-5",
+  "arm_order": [
+    "plain",
+    "docs",
+    "skill"
+  ],
+  "arm_sha256": {
+    "plain": null,
+    "docs": "8640cb4c579b4caee431ee4edd31e26f4e311ba252a5a99d76fd229a116403d9",
+    "skill": "98dc5f13b5b83574e7fa0d43e2f7c83d2a00da5e22f744b28d5dece4fdc6625c"
+  },
+  "frozen_arms": {
+    "skill": {
+      "sha256": "98dc5f13b5b83574e7fa0d43e2f7c83d2a00da5e22f744b28d5dece4fdc6625c",
+      "version": "v1",
+      "frozen": "2026-12-20",
+      "tuned_on": "basics tier only (runs tune-skill-v0-20261220-1143, tune-skill-v1-20261220-1420). Frozen before the workflows tier was written."
+    },
+    "docs": {
+      "sha256": "8640cb4c579b4caee431ee4edd31e26f4e311ba252a5a99d76fd229a116403d9",
+      "version": "v2",
+      "frozen": "2026-12-20",
+      "source": "https://docs.foxglove.dev/docs/agents/coding-agents.md fetched 2026-12-20, unedited, plus one added first line: \"Local copies of the linked Foxglove docs pages are in ./docs/, named by URL path.\"",
+      "pages_rule": "every page linked from the SDK rows of coding-agents.md (Instrument a program; Install the SDK, log messages, or check message types; Convert unsupported files to MCAP), as the .md copy, unedited, with a one-line source header",
+      "pages": [
+        {
+          "path": "sdk/example.md",
+          "url": "https://docs.foxglove.dev/docs/sdk/example.md",
+          "fetched": "2026-12-20",
+          "sha256": "b407fb347e7f3687db1ed5d7d3e23765d868dab2e34313e840e64c1920723291"
+        },
+        {
+          "path": "sdk/guides/instrument-cpp.md",
+          "url": "https://docs.foxglove.dev/docs/sdk/guides/instrument-cpp.md",
+          "fetched": "2026-12-20",
+          "sha256": "765fffd4621e5868e1cb9f63d0914cadebc0a53ce81aff3044bc43f83c5f1835"
+        },
+        {
+          "path": "sdk/guides/instrument-python.md",
+          "url": "https://docs.foxglove.dev/docs/sdk/guides/instrument-python.md",
+          "fetched": "2026-12-20",
+          "sha256": "998c951edab40f47dbf63a1e4dcd05f1c090e6b691685410b0e015ea240de801"
+        },
+        {
+          "path": "sdk/guides/instrument-rust.md",
+          "url": "https://docs.foxglove.dev/docs/sdk/guides/instrument-rust.md",
+          "fetched": "2026-12-20",
+          "sha256": "62c9c2dca80c320e366c1d9dc1b7c164cd2fae8cc5af34d66d6a40978155fdb9"
+        },
+        {
+          "path": "sdk/logging-messages.md",
+          "url": "https://docs.foxglove.dev/docs/sdk/logging-messages.md",
+          "fetched": "2026-12-20",
+          "sha256": "016c2bd551d107bcf5e79d0ec811d80f1f8181607f07c5a82fb249fb0efef424"
+        },
+        {
+          "path": "sdk/schemas.md",
+          "url": "https://docs.foxglove.dev/docs/sdk/schemas.md",
+          "fetched": "2026-12-20",
+          "sha256": "019a67cc55f6ea0877d37491173cf3701a4cdbfb5557175406515230506a6eae"
+        },
+        {
+          "path": "sdk/websocket-server.md",
+          "url": "https://docs.foxglove.dev/docs/sdk/websocket-server.md",
+          "fetched": "2026-12-20",
+          "sha256": "93534ad851b92ae13e417fd3d12f5e8b0550389a419314b564fe8c9ae2fd8459"
+        },
+        {
+          "path": "sdk.md",
+          "url": "https://docs.foxglove.dev/docs/sdk.md",
+          "fetched": "2026-12-20",
+          "sha256": "b0394921d46c62b73e5e856871440682022563c6ef9a594f73004c8fb6838ec6"
+        }
+      ],
+      "previous": {
+        "version": "v1",
+        "sha256": "e54dccf8bc5acded1e27b99c6418948d8ec1a5b2a41bff19cfd5ff09114ae56d",
+        "note": "page only, no local docs; agents could WebFetch. Used in pilot-20261220-1118 and pilot-workflows-20261220-1620."
+      }
+    }
+  },
+  "agent_requirements": [
+    "foxglove-sdk==0.34.0"
+  ],
+  "agent_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash"
+  ],
+  "tries": 1,
+  "started": "2026-12-20T21:47:05",
+  "finished": "2026-12-20T22:06:36",
+  "claude_cli": "2.1.353 (Claude Code)",
+  "stopped_early": null,
+  "tiers": {
+    "basics": {
+      "arms": {
+        "plain": {
+          "passed": 20,
+          "valid_trials": 20,
+          "excluded_trials": 0,
+          "pass_rate": 1.0,
+          "timeouts": 0,
+          "cost_usd": 1.1121,
+          "median_cost_usd": 0.05070795,
+          "median_wall_s": 13.600000000000001,
+          "median_turns": 3.0,
+          "unpriced_trials": 0
+        },
+        "docs": {
+          "passed": 20,
+          "valid_trials": 20,
+          "excluded_trials": 0,
+          "pass_rate": 1.0,
+          "timeouts": 0,
+          "cost_usd": 1.8054,
+          "median_cost_usd": 0.0882107,
+          "median_wall_s": 16.85,
+          "median_turns": 4.0,
+          "unpriced_trials": 0
+        },
+        "skill": {
+          "passed": 20,
+          "valid_trials": 20,
+          "excluded_trials": 0,
+          "pass_rate": 1.0,
+          "timeouts": 0,
+          "cost_usd": 1.1685,
+          "median_cost_usd": 0.05194965,
+          "median_wall_s": 10.850000000000001,
+          "median_turns": 3.0,
+          "unpriced_trials": 0
+        }
+      },
+      "paired": {
+        "t01": {
+          "plain": {
+            "cost": 0.0503484,
+            "time": 13.9,
+            "turns": 4
+          },
+          "docs": {
+            "cost": 0.0773489,
+            "time": 14.4,
+            "turns": 4,
+            "delta": {
+              "cost": 0.027,
+              "time": 0.5,
+              "turns": 0
+            }
+          },
+          "skill": {
+            "cost": 0.0526398,
+            "time": 10.8,
+            "turns": 3,
+            "delta": {
+              "cost": 0.0023,
+              "time": -3.1,
+              "turns": -1
+            }
+          }
+        },
+        "t02": {
+          "plain": {
+            "cost": 0.05166910000000001,
+            "time": 11.0,
+            "turns": 3
+          },
+          "docs": {
+            "cost": 0.1016663,
+            "time": 18.0,
+            "turns": 5,
+            "delta": {
+              "cost": 0.05,
+              "time": 7.0,
+              "turns": 2
+            }
+          },
+          "skill": {
+            "cost": 0.05679669999999999,
+            "time": 11.6,
+            "turns": 4,
+            "delta": {
+              "cost": 0.0051,
+              "time": 0.6,
+              "turns": 1
+            }
+          }
+        },
+        "t03": {
+          "plain": {
+            "cost": 0.0447231,
+            "time": 9.8,
+            "turns": 3
+          },
+          "docs": {
+            "cost": 0.0846127,
+            "time": 13.3,
+            "turns": 4,
+            "delta": {
+              "cost": 0.0399,
+              "time": 3.5,
+              "turns": 1
+            }
+          },
+          "skill": {
+            "cost": 0.045401,
+            "time": 7.6,
+            "turns": 3,
+            "delta": {
+              "cost": 0.0007,
+              "time": -2.2,
+              "turns": 0
+            }
+          }
+        },
+        "t04": {
+          "plain": {
+            "cost": 0.0340496,
+            "time": 8.0,
+            "turns": 3
+          },
+          "docs": {
+            "cost": 0.0463383,
+            "time": 7.8,
+            "turns": 3,
+            "delta": {
+              "cost": 0.0123,
+              "time": -0.2,
+              "turns": 0
+            }
+          },
+          "skill": {
+            "cost": 0.043302499999999994,
+            "time": 5.7,
+            "turns": 2,
+            "delta": {
+              "cost": 0.0093,
+              "time": -2.3,
+              "turns": -1
+            }
+          }
+        },
+        "t05": {
+          "plain": {
+            "cost": 0.046889799999999995,
+            "time": 11.0,
+            "turns": 4
+          },
+          "docs": {
+            "cost": 0.075932,
+            "time": 15.3,
+            "turns": 4,
+            "delta": {
+              "cost": 0.029,
+              "time": 4.3,
+              "turns": 0
+            }
+          },
+          "skill": {
+            "cost": 0.0498809,
+            "time": 8.7,
+            "turns": 3,
+            "delta": {
+              "cost": 0.003,
+              "time": -2.3,
+              "turns": -1
+            }
+          }
+        },
+        "t06": {
+          "plain": {
+            "cost": 0.0454853,
+            "time": 11.4,
+            "turns": 3
+          },
+          "docs": {
+            "cost": 0.0786794,
+            "time": 13.8,
+            "turns": 4,
+            "delta": {
+              "cost": 0.0332,
+              "time": 2.4,
+              "turns": 1
+            }
+          },
+          "skill": {
+            "cost": 0.0547436,
+            "time": 11.6,
+            "turns": 3,
+            "delta": {
+              "cost": 0.0093,
+              "time": 0.2,
+              "turns": 0
+            }
+          }
+        },
+        "t07": {
+          "plain": {
+            "cost": 0.0444027,
+            "time": 12.1,
+            "turns": 3
+          },
+          "docs": {
+            "cost": 0.1197675,
+            "time": 15.9,
+            "turns": 4,
+            "delta": {
+              "cost": 0.0754,
+              "time": 3.8,
+              "turns": 1
+            }
+          },
+          "skill": {
+            "cost": 0.043879,
+            "time": 7.7,
+            "turns": 2,
+            "delta": {
+              "cost": -0.0005,
+              "time": -4.4,
+              "turns": -1
+            }
+          }
+        },
+        "t08": {
+          "plain": {
+            "cost": 0.052406799999999996,
+            "time": 13.3,
+            "turns": 4
+          },
+          "docs": {
+            "cost": 0.09854959999999999,
+            "time": 23.5,
+            "turns": 6,
+            "delta": {
+              "cost": 0.0461,
+              "time": 10.2,
+              "turns": 2
+            }
+          },
+          "skill": {
+            "cost": 0.06798270000000001,
+            "time": 14.1,
+            "turns": 4,
+            "delta": {
+              "cost": 0.0156,
+              "time": 0.8,
+              "turns": 0
+            }
+          }
+        },
+        "t09": {
+          "plain": {
+            "cost": 0.09237709999999999,
+            "time": 16.2,
+            "turns": 4
+          },
+          "docs": {
+            "cost": 0.0969532,
+            "time": 25.0,
+            "turns": 8,
+            "delta": {
+              "cost": 0.0046,
+              "time": 8.8,
+              "turns": 4
+            }
+          },
+          "skill": {
+            "cost": 0.0424094,
+            "time": 8.6,
+            "turns": 2,
+            "delta": {
+              "cost": -0.05,
+              "time": -7.6,
+              "turns": -2
+            }
+          }
+        },
+        "t10": {
+          "plain": {
+            "cost": 0.0433862,
+            "time": 11.9,
+            "turns": 3
+          },
+          "docs": {
+            "cost": 0.0993914,
+            "time": 17.2,
+            "turns": 5,
+            "delta": {
+              "cost": 0.056,
+              "time": 5.3,
+              "turns": 2
+            }
+          },
+          "skill": {
+            "cost": 0.044818000000000004,
+            "time": 7.2,
+            "turns": 2,
+            "delta": {
+              "cost": 0.0014,
+              "time": -4.7,
+              "turns": -1
+            }
+          }
+        },
+        "t11": {
+          "plain": {
+            "cost": 0.06237190000000001,
+            "time": 14.7,
+            "turns": 4
+          },
+          "docs": {
+            "cost": 0.0688549,
+            "time": 12.4,
+            "turns": 4,
+            "delta": {
+              "cost": 0.0065,
+              "time": -2.3,
+              "turns": 0
+            }
+          },
+          "skill": {
+            "cost": 0.04604509999999999,
+            "time": 8.5,
+            "turns": 2,
+            "delta": {
+              "cost": -0.0163,
+              "time": -6.2,
+              "turns": -2
+            }
+          }
+        },
+        "t12": {
+          "plain": {
+            "cost": 0.043491999999999996,
+            "time": 10.3,
+            "turns": 3
+          },
+          "docs": {
+            "cost": 0.09180870000000001,
+            "time": 15.8,
+            "turns": 5,
+            "delta": {
+              "cost": 0.0483,
+              "time": 5.5,
+              "turns": 2
+            }
+          },
+          "skill": {
+            "cost": 0.04821980000000001,
+            "time": 8.5,
+            "turns": 3,
+            "delta": {
+              "cost": 0.0047,
+              "time": -1.8,
+              "turns": 0
+            }
+          }
+        },
+        "t13": {
+          "plain": {
+            "cost": 0.046437400000000004,
+            "time": 10.3,
+            "turns": 3
+          },
+          "docs": {
+            "cost": 0.0576551,
+            "time": 10.8,
+            "turns": 3,
+            "delta": {
+              "cost": 0.0112,
+              "time": 0.5,
+              "turns": 0
+            }
+          },
+          "skill": {
+            "cost": 0.0448348,
+            "time": 7.1,
+            "turns": 2,
+            "delta": {
+              "cost": -0.0016,
+              "time": -3.2,
+              "turns": -1
+            }
+          }
+        },
+        "t14": {
+          "plain": {
+            "cost": 0.0754592,
+            "time": 20.9,
+            "turns": 3
+          },
+          "docs": {
+            "cost": 0.1291238,
+            "time": 24.8,
+            "turns": 4,
+            "delta": {
+              "cost": 0.0537,
+              "time": 3.9,
+              "turns": 1
+            }
+          },
+          "skill": {
+            "cost": 0.089005,
+            "time": 27.6,
+            "turns": 4,
+            "delta": {
+              "cost": 0.0135,
+              "time": 6.7,
+              "turns": 1
+            }
+          }
+        },
+        "t15": {
+          "plain": {
+            "cost": 0.047104400000000005,
+            "time": 16.4,
+            "turns": 3
+          },
+          "docs": {
+            "cost": 0.0686467,
+            "time": 17.6,
+            "turns": 4,
+            "delta": {
+              "cost": 0.0215,
+              "time": 1.2,
+              "turns": 1
+            }
+          },
+          "skill": {
+            "cost": 0.0512595,
+            "time": 10.9,
+            "turns": 3,
+            "delta": {
+              "cost": 0.0042,
+              "time": -5.5,
+              "turns": 0
+            }
+          }
+        },
+        "t16": {
+          "plain": {
+            "cost": 0.05410530000000001,
+            "time": 17.8,
+            "turns": 3
+          },
+          "docs": {
+            "cost": 0.0627207,
+            "time": 16.6,
+            "turns": 3,
+            "delta": {
+              "cost": 0.0086,
+              "time": -1.2,
+              "turns": 0
+            }
+          },
+          "skill": {
+            "cost": 0.0620029,
+            "time": 16.1,
+            "turns": 3,
+            "delta": {
+              "cost": 0.0079,
+              "time": -1.7,
+              "turns": 0
+            }
+          }
+        },
+        "t17": {
+          "plain": {
+            "cost": 0.051067499999999995,
+            "time": 14.7,
+            "turns": 3
+          },
+          "docs": {
+            "cost": 0.06656719999999999,
+            "time": 17.1,
+            "turns": 3,
+            "delta": {
+              "cost": 0.0155,
+              "time": 2.4,
+              "turns": 0
+            }
+          },
+          "skill": {
+            "cost": 0.05887680000000001,
+            "time": 15.5,
+            "turns": 2,
+            "delta": {
+              "cost": 0.0078,
+              "time": 0.8,
+              "turns": -1
+            }
+          }
+        },
+        "t18": {
+          "plain": {
+            "cost": 0.062473600000000004,
+            "time": 16.7,
+            "turns": 3
+          },
+          "docs": {
+            "cost": 0.1146863,
+            "time": 24.3,
+            "turns": 7,
+            "delta": {
+              "cost": 0.0522,
+              "time": 7.6,
+              "turns": 4
+            }
+          },
+          "skill": {
+            "cost": 0.0773866,
+            "time": 18.6,
+            "turns": 3,
+            "delta": {
+              "cost": 0.0149,
+              "time": 1.9,
+              "turns": 0
+            }
+          }
+        },
+        "t19": {
+          "plain": {
+            "cost": 0.0967952,
+            "time": 31.4,
+            "turns": 4
+          },
+          "docs": {
+            "cost": 0.13048479999999998,
+            "time": 24.6,
+            "turns": 4,
+            "delta": {
+              "cost": 0.0337,
+              "time": -6.8,
+              "turns": 0
+            }
+          },
+          "skill": {
+            "cost": 0.11845320000000001,
+            "time": 20.3,
+            "turns": 3,
+            "delta": {
+              "cost": 0.0217,
+              "time": -11.1,
+              "turns": -1
+            }
+          }
+        },
+        "t20": {
+          "plain": {
+            "cost": 0.06703880000000001,
+            "time": 21.4,
+            "turns": 3
+          },
+          "docs": {
+            "cost": 0.13565670000000002,
+            "time": 26.8,
+            "turns": 6,
+            "delta": {
+              "cost": 0.0686,
+              "time": 5.4,
+              "turns": 3
+            }
+          },
+          "skill": {
+            "cost": 0.0705721,
+            "time": 19.4,
+            "turns": 3,
+            "delta": {
+              "cost": 0.0035,
+              "time": -2.0,
+              "turns": 0
+            }
+          }
+        }
+      },
+      "grid": {
+        "t01": {
+          "plain": [
+            "P"
+          ],
+          "docs": [
+            "P"
+          ],
+          "skill": [
+            "P"
+          ]
+        },
+        "t02": {
+          "plain": [
+            "P"
+          ],
+          "docs": [
+            "P"
+          ],
+          "skill": [
+            "P"
+          ]
+        },
+        "t03": {
+          "plain": [
+            "P"
+          ],
+          "docs": [
+            "P"
+          ],
+          "skill": [
+            "P"
+          ]
+        },
+        "t04": {
+          "plain": [
+            "P"
+          ],
+          "docs": [
+            "P"
+          ],
+          "skill": [
+            "P"
+          ]
+        },
+        "t05": {
+          "plain": [
+            "P"
+          ],
+          "docs": [
+            "P"
+          ],
+          "skill": [
+            "P"
+          ]
+        },
+        "t06": {
+          "plain": [
+            "P"
+          ],
+          "docs": [
+            "P"
+          ],
+          "skill": [
+            "P"
+          ]
+        },
+        "t07": {
+          "plain": [
+            "P"
+          ],
+          "docs": [
+            "P"
+          ],
+          "skill": [
+            "P"
+          ]
+        },
+        "t08": {
+          "plain": [
+            "P"
+          ],
+          "docs": [
+            "P"
+          ],
+          "skill": [
+            "P"
+          ]
+        },
+        "t09": {
+          "plain": [
+            "P"
+          ],
+          "docs": [
+            "P"
+          ],
+          "skill": [
+            "P"
+          ]
+        },
+        "t10": {
+          "plain": [
+            "P"
+          ],
+          "docs": [
+            "P"
+          ],
+          "skill": [
+            "P"
+          ]
+        },
+        "t11": {
+          "plain": [
+            "P"
+          ],
+          "docs": [
+            "P"
+          ],
+          "skill": [
+            "P"
+          ]
+        },
+        "t12": {
+          "plain": [
+            "P"
+          ],
+          "docs": [
+            "P"
+          ],
+          "skill": [
+            "P"
+          ]
+        },
+        "t13": {
+          "plain": [
+            "P"
+          ],
+          "docs": [
+            "P"
+          ],
+          "skill": [
+            "P"
+          ]
+        },
+        "t14": {
+          "plain": [
+            "P"
+          ],
+          "docs": [
+            "P"
+          ],
+          "skill": [
+            "P"
+          ]
+        },
+        "t15": {
+          "plain": [
+            "P"
+          ],
+          "docs": [
+            "P"
+          ],
+          "skill": [
+            "P"
+          ]
+        },
+        "t16": {
+          "plain": [
+            "P"
+          ],
+          "docs": [
+            "P"
+          ],
+          "skill": [
+            "P"
+          ]
+        },
+        "t17": {
+          "plain": [
+            "P"
+          ],
+          "docs": [
+            "P"
+          ],
+          "skill": [
+            "P"
+          ]
+        },
+        "t18": {
+          "plain": [
+            "P"
+          ],
+          "docs": [
+            "P"
+          ],
+          "skill": [
+            "P"
+          ]
+        },
+        "t19": {
+          "plain": [
+            "P"
+          ],
+          "docs": [
+            "P"
+          ],
+          "skill": [
+            "P"
+          ]
+        },
+        "t20": {
+          "plain": [
+            "P"
+          ],
+          "docs": [
+            "P"
+          ],
+          "skill": [
+            "P"
+          ]
+        }
+      }
+    }
+  },
+  "total_cost_usd": 4.086,
+  "excluded": [],
+  "timeouts": [],
+  "isolation_ok": 60,
+  "trials": [
+    {
+      "task": "t01",
+      "tier": "basics",
+      "arm": "plain",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 13.9,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.0503484,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 4,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 3
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 4,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": false,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t01",
+      "tier": "basics",
+      "arm": "docs",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 14.4,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.0773489,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 4,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 3
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542",
+            "content_stripped_sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 4,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t01",
+      "tier": "basics",
+      "arm": "skill",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 10.8,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.0526398,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 2
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e",
+            "content_stripped_sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 3,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t02",
+      "tier": "basics",
+      "arm": "plain",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 11.0,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.05166910000000001,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 2
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 3,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": false,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t02",
+      "tier": "basics",
+      "arm": "docs",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 18.0,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.1016663,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 5,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 4
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542",
+            "content_stripped_sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 5,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t02",
+      "tier": "basics",
+      "arm": "skill",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 11.6,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.05679669999999999,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 4,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 3
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e",
+            "content_stripped_sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 4,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t03",
+      "tier": "basics",
+      "arm": "plain",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 9.8,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.0447231,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 2
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 3,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": false,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t03",
+      "tier": "basics",
+      "arm": "docs",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 13.3,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.0846127,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 4,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 3
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542",
+            "content_stripped_sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 4,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t03",
+      "tier": "basics",
+      "arm": "skill",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 7.6,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.045401,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Write": 1,
+        "Bash": 1
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e",
+            "content_stripped_sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 2,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2,
+          "deferred_tools_record": 1
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t04",
+      "tier": "basics",
+      "arm": "plain",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 8.0,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.0340496,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 2
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 3,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": false,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t04",
+      "tier": "basics",
+      "arm": "docs",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 7.8,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.0463383,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 2
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542",
+            "content_stripped_sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 3,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t04",
+      "tier": "basics",
+      "arm": "skill",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 5.7,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.043302499999999994,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 2,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 1
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e",
+            "content_stripped_sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 2,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t05",
+      "tier": "basics",
+      "arm": "plain",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 11.0,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.046889799999999995,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 4,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 3
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 4,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": false,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t05",
+      "tier": "basics",
+      "arm": "docs",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 15.3,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.075932,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 4,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 3
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542",
+            "content_stripped_sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 3,
+          "model": 1,
+          "budget_usd": 4,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t05",
+      "tier": "basics",
+      "arm": "skill",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 8.7,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.0498809,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 2
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e",
+            "content_stripped_sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 3,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t06",
+      "tier": "basics",
+      "arm": "plain",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 11.4,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.0454853,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 2
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 3,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": false,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t06",
+      "tier": "basics",
+      "arm": "docs",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 13.8,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.0786794,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 4,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 3
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542",
+            "content_stripped_sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 4,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t06",
+      "tier": "basics",
+      "arm": "skill",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 11.6,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.0547436,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 2
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e",
+            "content_stripped_sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 3,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t07",
+      "tier": "basics",
+      "arm": "plain",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 12.1,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.0444027,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 2
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 3,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": false,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t07",
+      "tier": "basics",
+      "arm": "docs",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 15.9,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.1197675,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 4,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 3
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542",
+            "content_stripped_sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 4,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t07",
+      "tier": "basics",
+      "arm": "skill",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 7.7,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.043879,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 2,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 1
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e",
+            "content_stripped_sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 2,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t08",
+      "tier": "basics",
+      "arm": "plain",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 13.3,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.052406799999999996,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 4,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 3
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 4,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": false,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t08",
+      "tier": "basics",
+      "arm": "docs",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 23.5,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.09854959999999999,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 6,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 5
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542",
+            "content_stripped_sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 6,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t08",
+      "tier": "basics",
+      "arm": "skill",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 14.1,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.06798270000000001,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 4,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 3
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e",
+            "content_stripped_sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 4,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t09",
+      "tier": "basics",
+      "arm": "plain",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 16.2,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.09237709999999999,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 4,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 3
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 4,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": false,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t09",
+      "tier": "basics",
+      "arm": "docs",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 25.0,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.0969532,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 8,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 7
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542",
+            "content_stripped_sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 8,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2,
+          "silent_turn_reminder": 1
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t09",
+      "tier": "basics",
+      "arm": "skill",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 8.6,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.0424094,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 2,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 1
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e",
+            "content_stripped_sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 2,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t10",
+      "tier": "basics",
+      "arm": "plain",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 11.9,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.0433862,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 2
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 3,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": false,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t10",
+      "tier": "basics",
+      "arm": "docs",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 17.2,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.0993914,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 5,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 4
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542",
+            "content_stripped_sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 5,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t10",
+      "tier": "basics",
+      "arm": "skill",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 7.2,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.044818000000000004,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 2,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 1
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e",
+            "content_stripped_sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 2,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t11",
+      "tier": "basics",
+      "arm": "plain",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 14.7,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.06237190000000001,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 4,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 3
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 4,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": false,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t11",
+      "tier": "basics",
+      "arm": "docs",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 12.4,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.0688549,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 4,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 3
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542",
+            "content_stripped_sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 4,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t11",
+      "tier": "basics",
+      "arm": "skill",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 8.5,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.04604509999999999,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 2,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 1
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e",
+            "content_stripped_sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 2,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t12",
+      "tier": "basics",
+      "arm": "plain",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 10.3,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.043491999999999996,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 2
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 3,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": false,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t12",
+      "tier": "basics",
+      "arm": "docs",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 15.8,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.09180870000000001,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 5,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 4
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542",
+            "content_stripped_sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 5,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t12",
+      "tier": "basics",
+      "arm": "skill",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 8.5,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.04821980000000001,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Write": 1,
+        "Bash": 1
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e",
+            "content_stripped_sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 2,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2,
+          "deferred_tools_record": 1
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t13",
+      "tier": "basics",
+      "arm": "plain",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 10.3,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.046437400000000004,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 2
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 3,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": false,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t13",
+      "tier": "basics",
+      "arm": "docs",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 10.8,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.0576551,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 2
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542",
+            "content_stripped_sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 3,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t13",
+      "tier": "basics",
+      "arm": "skill",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 7.1,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.0448348,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 2,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 1
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e",
+            "content_stripped_sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 2,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t14",
+      "tier": "basics",
+      "arm": "plain",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 20.9,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.0754592,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 2
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 3,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": false,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t14",
+      "tier": "basics",
+      "arm": "docs",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 24.8,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.1291238,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 4,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 3
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542",
+            "content_stripped_sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 3,
+          "model": 1,
+          "budget_usd": 4,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t14",
+      "tier": "basics",
+      "arm": "skill",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 27.6,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.089005,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 4,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 3
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e",
+            "content_stripped_sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 4,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t15",
+      "tier": "basics",
+      "arm": "plain",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 16.4,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.047104400000000005,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 2
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 3,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": false,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t15",
+      "tier": "basics",
+      "arm": "docs",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 17.6,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.0686467,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 4,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 3
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542",
+            "content_stripped_sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 4,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t15",
+      "tier": "basics",
+      "arm": "skill",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 10.9,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.0512595,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Write": 1,
+        "Bash": 1
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e",
+            "content_stripped_sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 2,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2,
+          "deferred_tools_record": 1
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t16",
+      "tier": "basics",
+      "arm": "plain",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 17.8,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.05410530000000001,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 2
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 3,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": false,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t16",
+      "tier": "basics",
+      "arm": "docs",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 16.6,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.0627207,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 2
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542",
+            "content_stripped_sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 3,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t16",
+      "tier": "basics",
+      "arm": "skill",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 16.1,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.0620029,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 2
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e",
+            "content_stripped_sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 3,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t17",
+      "tier": "basics",
+      "arm": "plain",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 14.7,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.051067499999999995,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 2
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 3,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": false,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t17",
+      "tier": "basics",
+      "arm": "docs",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 17.1,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.06656719999999999,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 2
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542",
+            "content_stripped_sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 3,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t17",
+      "tier": "basics",
+      "arm": "skill",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 15.5,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.05887680000000001,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 2,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 1
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e",
+            "content_stripped_sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 2,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t18",
+      "tier": "basics",
+      "arm": "plain",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 16.7,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.062473600000000004,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 2
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 3,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": false,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t18",
+      "tier": "basics",
+      "arm": "docs",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 24.3,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.1146863,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 7,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 6
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542",
+            "content_stripped_sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 3,
+          "model": 1,
+          "budget_usd": 7,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2,
+          "silent_turn_reminder": 1
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t18",
+      "tier": "basics",
+      "arm": "skill",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 18.6,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.0773866,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 2
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e",
+            "content_stripped_sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 3,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t19",
+      "tier": "basics",
+      "arm": "plain",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 31.4,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.0967952,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 4,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 3
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 4,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": false,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t19",
+      "tier": "basics",
+      "arm": "docs",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 24.6,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.13048479999999998,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 4,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 3
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542",
+            "content_stripped_sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 4,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t19",
+      "tier": "basics",
+      "arm": "skill",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 20.3,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.11845320000000001,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 2
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e",
+            "content_stripped_sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 3,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t20",
+      "tier": "basics",
+      "arm": "plain",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 21.4,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.06703880000000001,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 2
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 3,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": false,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t20",
+      "tier": "basics",
+      "arm": "docs",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 26.8,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.13565670000000002,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 6,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 5
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542",
+            "content_stripped_sha256": "c42ed8a2df174825f566348c9d03d479e8a2f843e8d604951f1f948e3a97e542"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 3,
+          "model": 1,
+          "budget_usd": 5,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "task": "t20",
+      "tier": "basics",
+      "arm": "skill",
+      "try": 1,
+      "model": "claude-sonnet-5-5",
+      "wall_s": 19.4,
+      "leftover_processes_killed": 0,
+      "cost_usd": 0.0705721,
+      "exit_code": 0,
+      "models_used": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 3,
+      "agent_status": "ok",
+      "tools": {
+        "Bash": 2
+      },
+      "fetched": [],
+      "sandbox_violations": 0,
+      "isolation": {
+        "transcript_found": true,
+        "sandbox_enabled": true,
+        "tools": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "tools_beyond_agent_tools": [],
+        "mcp_servers": [],
+        "non_builtin_plugins": [],
+        "memory_paths": null,
+        "user_skills_listed": [],
+        "hook_events": 0,
+        "instruction_files": [
+          {
+            "path": "<trial-dir>/CLAUDE.md",
+            "type": "Project",
+            "sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e",
+            "content_stripped_sha256": "7c2f0cfb64f004214bf24419c6f0ec154da8855b100bd3ca66914ee16f2d5f0e"
+          }
+        ],
+        "prompt_flags": {
+          "memory_section": false,
+          "mentions_user_claude_dir": false,
+          "user_skill_names_in_prompt": []
+        },
+        "attachment_types": {
+          "sandbox_instructions": 1,
+          "environment": 1,
+          "model": 1,
+          "budget_usd": 3,
+          "instructions": 1,
+          "session_context": 1,
+          "date": 1,
+          "credential_org": 1,
+          "remote_session_change": 1,
+          "prompt_snapshot": 2
+        },
+        "claude_md_loaded": true,
+        "ok": true,
+        "problems": []
+      },
+      "pass": true,
+      "reason": "ok"
+    }
+  ]
+}

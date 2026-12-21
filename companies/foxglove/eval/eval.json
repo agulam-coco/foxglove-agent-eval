@@ -1,0 +1,123 @@
+{
+  "company": "foxglove",
+  "question": "How often does a coding agent write working Foxglove Python SDK code, and do Foxglove's agent docs or a skill file change that?",
+  "model": "claude-sonnet-5-5",
+  "agent_requirements": [
+    "foxglove-sdk==0.34.0"
+  ],
+  "grader_requirements": [
+    "foxglove-sdk==0.34.0",
+    "mcap==1.7.0",
+    "protobuf==7.37.1",
+    "websockets==17.4"
+  ],
+  "arms": {
+    "plain": null,
+    "docs": "arms/docs.md",
+    "skill": "arms/skill.md"
+  },
+  "agent_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash"
+  ],
+  "max_budget_usd_per_trial": 1.5,
+  "agent_timeout_s": 900,
+  "contract": "Write your solution as solution.py in the current directory. It will be graded by running `python solution.py` in a fresh copy of this directory, using a Python environment that has {packages} and the standard library only (don't install other packages; they won't be there when it's graded). The `python` on your PATH is that same environment, so run your script to test it before you finish. Any input files the task mentions are in this directory. If the task runs a live server, bind it to 127.0.0.1 on the port in the FOXGLOVE_PORT environment variable (default 8765). When you test a server, use the port in FOXGLOVE_PORT, start it in the background and keep its PID (python solution.py & P=$!), and stop it with kill $P. Stop only processes you started; never pkill or killall by name. Don't ask questions; make reasonable choices and finish.",
+  "tiers": {
+    "basics": "t01-t20: one SDK feature per task",
+    "workflows": "w01-w10: several requirements combined in one realistic job"
+  },
+  "frozen_arms": {
+    "skill": {
+      "sha256": "98dc5f13b5b83574e7fa0d43e2f7c83d2a00da5e22f744b28d5dece4fdc6625c",
+      "version": "v1",
+      "frozen": "2026-12-20",
+      "tuned_on": "basics tier only (runs tune-skill-v0-20261220-1143, tune-skill-v1-20261220-1420). Frozen before the workflows tier was written."
+    },
+    "docs": {
+      "sha256": "8640cb4c579b4caee431ee4edd31e26f4e311ba252a5a99d76fd229a116403d9",
+      "version": "v2",
+      "frozen": "2026-12-20",
+      "source": "https://docs.foxglove.dev/docs/agents/coding-agents.md fetched 2026-12-20, unedited, plus one added first line: \"Local copies of the linked Foxglove docs pages are in ./docs/, named by URL path.\"",
+      "pages_rule": "every page linked from the SDK rows of coding-agents.md (Instrument a program; Install the SDK, log messages, or check message types; Convert unsupported files to MCAP), as the .md copy, unedited, with a one-line source header",
+      "pages": [
+        {
+          "path": "sdk/example.md",
+          "url": "https://docs.foxglove.dev/docs/sdk/example.md",
+          "fetched": "2026-12-20",
+          "sha256": "b407fb347e7f3687db1ed5d7d3e23765d868dab2e34313e840e64c1920723291"
+        },
+        {
+          "path": "sdk/guides/instrument-cpp.md",
+          "url": "https://docs.foxglove.dev/docs/sdk/guides/instrument-cpp.md",
+          "fetched": "2026-12-20",
+          "sha256": "765fffd4621e5868e1cb9f63d0914cadebc0a53ce81aff3044bc43f83c5f1835"
+        },
+        {
+          "path": "sdk/guides/instrument-python.md",
+          "url": "https://docs.foxglove.dev/docs/sdk/guides/instrument-python.md",
+          "fetched": "2026-12-20",
+          "sha256": "998c951edab40f47dbf63a1e4dcd05f1c090e6b691685410b0e015ea240de801"
+        },
+        {
+          "path": "sdk/guides/instrument-rust.md",
+          "url": "https://docs.foxglove.dev/docs/sdk/guides/instrument-rust.md",
+          "fetched": "2026-12-20",
+          "sha256": "62c9c2dca80c320e366c1d9dc1b7c164cd2fae8cc5af34d66d6a40978155fdb9"
+        },
+        {
+          "path": "sdk/logging-messages.md",
+          "url": "https://docs.foxglove.dev/docs/sdk/logging-messages.md",
+          "fetched": "2026-12-20",
+          "sha256": "016c2bd551d107bcf5e79d0ec811d80f1f8181607f07c5a82fb249fb0efef424"
+        },
+        {
+          "path": "sdk/schemas.md",
+          "url": "https://docs.foxglove.dev/docs/sdk/schemas.md",
+          "fetched": "2026-12-20",
+          "sha256": "019a67cc55f6ea0877d37491173cf3701a4cdbfb5557175406515230506a6eae"
+        },
+        {
+          "path": "sdk/websocket-server.md",
+          "url": "https://docs.foxglove.dev/docs/sdk/websocket-server.md",
+          "fetched": "2026-12-20",
+          "sha256": "93534ad851b92ae13e417fd3d12f5e8b0550389a419314b564fe8c9ae2fd8459"
+        },
+        {
+          "path": "sdk.md",
+          "url": "https://docs.foxglove.dev/docs/sdk.md",
+          "fetched": "2026-12-20",
+          "sha256": "b0394921d46c62b73e5e856871440682022563c6ef9a594f73004c8fb6838ec6"
+        }
+      ],
+      "previous": {
+        "version": "v1",
+        "sha256": "e54dccf8bc5acded1e27b99c6418948d8ec1a5b2a41bff19cfd5ff09114ae56d",
+        "note": "page only, no local docs; agents could WebFetch. Used in pilot-20261220-1118 and pilot-workflows-20261220-1620."
+      }
+    }
+  },
+  "agent_tools_note": "2026-12-20: WebFetch and WebSearch removed for all arms, so no arm can read the live web and the docs arm reads the same frozen pages every trial. The harness passes agent_tools to --tools, so this is the exact tool set, not just the pre-approved one (before, WebSearch was still in the agent's tool list). Bash runs in Claude Code's sandbox with no outbound network, so curl can't reach the web either.",
+  "contract_note": "2026-12-20: generic server-testing tips (FOXGLOVE_PORT, background start, kill only your own PID, never pkill by name) moved into the shared contract so every arm gets them. arms/skill.md still has its own copy; it was not edited so its frozen v1 hash stays valid.",
+  "arm_files": {
+    "docs": {
+      "src": "arms/docs-pages",
+      "dest": "docs",
+      "note": "copied into the docs arm's working dir as ./docs/ before the agent starts; never carried into grading"
+    }
+  },
+  "isolation": {
+    "note": "2026-12-20. How each trial is kept apart from the machine and from user config.",
+    "agent": [
+      "Claude Code's built-in Bash sandbox (sandbox.enabled, allowUnsandboxedCommands false): writes only in the trial's temp dir, no signals to processes outside the sandbox, loopback allowed, no outbound network",
+      "Read/Edit/Write denied on the repo and on ~/.claude by permission rules",
+      "--setting-sources project, --strict-mcp-config, autoMemoryEnabled false: no user settings, hooks, MCP servers or memory"
+    ],
+    "grading": "checker runs under sandbox-exec: writes only in the grading temp dir, no signals outside, loopback network only",
+    "verified_per_trial": "record.json 'isolation' block, from the stream's init event and the session transcript's instructions attachment"
+  }
+}

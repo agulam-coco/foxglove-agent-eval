@@ -1,0 +1,10 @@
+2023-11-14T22:13:20.100Z [INFO] planner: route computed (412 m)
+2023-11-14T22:13:20.350Z [DEBUG] lidar: frame 1 received, 28800 points
+2023-11-14T22:13:21.000Z [INFO] drive: starting
+2023-11-14T22:13:21.512Z [WARN] drive: wheel slip detected on left rear
+2023-11-14T22:13:22.004Z [DEBUG] lidar: frame 2 received, 28796 points
+--- log rotated ---
+2023-11-14T22:13:22.750Z [ERROR] battery: cell 3 voltage low: 3.21 V
+2023-11-14T22:13:23.000Z [INFO] planner: replanning
+2023-11-14T22:13:23.333Z [WARN] planner: goal partially blocked
+2023-11-14T22:13:24.900Z [INFO] drive: stopped
