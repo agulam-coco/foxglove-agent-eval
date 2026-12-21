@@ -132,6 +132,11 @@ def check_frozen(cfg, eval_dir, arms):
             src = eval_dir / extra["src"]
             on_disk = sorted(p.relative_to(src).as_posix() for p in src.rglob("*") if p.is_file())
             listed = sorted(p["path"] for p in want.get("pages", []))
+            missing = [p for p in listed if p not in on_disk]
+            if missing:
+                sys.exit(f"arm {arm!r}: {len(missing)} of {len(listed)} documentation pages are missing from "
+                         f"{extra['src']}. Download them first:\n"
+                         f"  python3 evals/harness/fetch_docs.py {eval_dir.parent.name}")
             if on_disk != listed:
                 sys.exit(f"arm {arm!r}: files in {extra['src']} {on_disk} don't match the frozen page list {listed}.")
             for p in want["pages"]:

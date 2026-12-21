@@ -9,7 +9,7 @@ How often does a coding agent write working Foxglove Python SDK code, and do Fox
 - **Agent tools:** Read, Write, Edit, Glob, Grep, Bash
 - **Setups:**
   - `plain`: no context file.
-  - `docs`: Foxglove's [coding-agents page](https://docs.foxglove.dev/docs/agents/coding-agents) as `CLAUDE.md`, plus local copies of the SDK pages it links.
+  - `docs`: Foxglove's [coding-agents page](https://docs.foxglove.dev/docs/agents/coding-agents) as `CLAUDE.md`, plus local copies of the SDK pages it links (you download these, see below). The eval used snapshots from 2026-12-20.
   - `skill`: a short skill file written from the public SDK package (`arms/skill.md`).
 - **Tasks:** 10 workflow tasks (several requirements in one job, 90 trials, the headline) and 20 basics tasks (one SDK feature each, 60 trials).
 - **Grading:** an automatic checker per task runs the agent's `solution.py` in a clean environment.
@@ -77,6 +77,18 @@ All caveats from `results.json`:
 
 Run everything from the repo root.
 
+### Download Foxglove's pages first
+
+The SDK pages the `docs` setup reads are **not included** in this repo. Run this before anything else:
+
+```
+python3 evals/harness/fetch_docs.py
+```
+
+It downloads each page listed in `eval.json` into `companies/foxglove/eval/arms/docs-pages/` (ignored by git) and checks it against the recorded hash. The eval used snapshots from 2026-12-20.
+
+If a page has changed since then, the script names it and stops, and the harness won't run the `docs` setup. You can still run the other two with `--arms plain,skill`. To run `docs` on newer pages you have to update that page's hash in `eval.json`, and your results may differ from the ones above.
+
 ### Check the harness first
 
 ```
@@ -114,4 +126,10 @@ Use `--out` so the published `results.json` isn't overwritten. The last three ca
 
 Raw agent transcripts and the code the agents wrote are not included, so the published trials can't be regraded from this repo. Development, pilot and aborted runs named in `eval.json` or the caveats are not included either.
 
-The pages in `arms/docs.md` and `arms/docs-pages/` are Foxglove's documentation, copied on 2026-12-20. They belong to Foxglove and are here so the `docs` setup can be reproduced. This is an independent eval, not affiliated with Foxglove.
+Foxglove's SDK pages aren't included. `arms/docs.md` does contain a copy of one Foxglove page, the coding-agents page, taken on 2026-12-20, so the `docs` setup can be reproduced.
+
+This is an independent eval, not affiliated with Foxglove.
+
+## License
+
+MIT, see `LICENSE`. It does not cover Foxglove's text in `arms/docs.md` or the pages you download.

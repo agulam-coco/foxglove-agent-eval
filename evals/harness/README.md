@@ -5,6 +5,7 @@ every attempt with an automatic checker. Company-agnostic: everything company-sp
 `companies/<slug>/eval/`.
 
 ```
+python3 evals/harness/fetch_docs.py foxglove                              # download the docs arm's pages (first time)
 python3 evals/harness/run.py foxglove --selftest                          # prove the checkers, no agent, no cost
 python3 evals/harness/run.py foxglove --selftest --tasks w04 --repeat 5   # reference only, 5 times (timing checkers)
 python3 evals/harness/run.py foxglove --sandbox-test                      # prove both sandboxes hold (~$0.06)
