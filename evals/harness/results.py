@@ -141,6 +141,8 @@ def main():
         "timeouts": [f"{r['task']}-{r['arm']}-{r['try']}" for r in trials if r.get("agent_status") == "timeout"],
     }
     out = Path(a.out) if a.out else eval_dir / "results.json"
+    if out.exists():   # keep top-level keys this script doesn't write, such as "teleop"
+        res.update({k: v for k, v in json.loads(out.read_text()).items() if k not in res})
     out.write_text(json.dumps(res, indent=2) + "\n")
     print(f"wrote {out}")
 

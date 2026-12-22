@@ -3,4 +3,5 @@ __pycache__/
 .venv/
 evals/harness/envs/
 companies/foxglove/eval/arms/docs-pages/
+companies/foxglove/eval/arms/docs-panel-pages/
 companies/foxglove/eval/arms/docs.md

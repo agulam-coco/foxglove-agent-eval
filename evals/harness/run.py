@@ -60,6 +60,8 @@ CAVEATS = [
 def load_company(slug):
     eval_dir = ROOT / "companies" / slug / "eval"
     cfg = json.loads((eval_dir / "eval.json").read_text())
+    cfg["default_arms"] = list(cfg["arms"])   # experimental arms run only when named in --arms
+    cfg["arms"] = {**cfg.get("experimental_arms", {}), **cfg["arms"]}
     tasks = [json.loads(l) for l in (eval_dir / "tasks.jsonl").read_text().splitlines() if l.strip()]
     return eval_dir, cfg, tasks
 
@@ -929,7 +931,7 @@ def main():
     missing = (only or set()) - {t["id"] for t in run_tasks}
     if missing:
         sys.exit(f"unknown task ids: {sorted(missing)}")
-    arms = a.arms.split(",") if a.arms else list(cfg["arms"])
+    arms = a.arms.split(",") if a.arms else cfg["default_arms"]
     check_frozen(cfg, eval_dir, arms)
     if a.resume:
         out_dir = Path(a.resume).resolve()

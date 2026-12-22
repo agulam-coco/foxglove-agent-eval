@@ -29,7 +29,10 @@
   "contract": "Write your solution as solution.py in the current directory. It will be graded by running `python solution.py` in a fresh copy of this directory, using a Python environment that has {packages} and the standard library only (don't install other packages; they won't be there when it's graded). The `python` on your PATH is that same environment, so run your script to test it before you finish. Any input files the task mentions are in this directory. If the task runs a live server, bind it to 127.0.0.1 on the port in the FOXGLOVE_PORT environment variable (default 8765). When you test a server, use the port in FOXGLOVE_PORT, start it in the background and keep its PID (python solution.py & P=$!), and stop it with kill $P. Stop only processes you started; never pkill or killall by name. Don't ask questions; make reasonable choices and finish.",
   "tiers": {
     "basics": "t01-t20: one SDK feature per task",
-    "workflows": "w01-w10: several requirements combined in one realistic job"
+    "workflows": "w01-w10: several requirements combined in one realistic job",
+    "realistic": "l05: asked the way a user would, no schema or field names",
+    "heldout": "h1, h3: written after l05 failed and before any run on them; h3 is the harm check",
+    "restated": "l05b: l05 with the 3D panel and a 3 s stop time stated; not comparable with l05"
   },
   "frozen_arms": {
     "skill": {
@@ -102,6 +105,80 @@
         "sha256": "e54dccf8bc5acded1e27b99c6418948d8ec1a5b2a41bff19cfd5ff09114ae56d",
         "note": "page only, no local docs; agents could WebFetch. Used in pilot-20261220-1118 and pilot-workflows-20261220-1620."
       }
+    },
+    "docs-panels": {
+      "sha256": "8640cb4c579b4caee431ee4edd31e26f4e311ba252a5a99d76fd229a116403d9",
+      "version": "v4",
+      "frozen": "2026-12-22",
+      "note": "The docs arm plus the Teleop and 3D panel pages, added after seeing l05 fail. results.json 'teleop' calls this setup 'docs'.",
+      "pages": [
+        {
+          "path": "sdk/example.md",
+          "url": "https://docs.foxglove.dev/docs/sdk/example.md",
+          "fetched": "2026-12-20",
+          "sha256": "b407fb347e7f3687db1ed5d7d3e23765d868dab2e34313e840e64c1920723291"
+        },
+        {
+          "path": "sdk/guides/instrument-cpp.md",
+          "url": "https://docs.foxglove.dev/docs/sdk/guides/instrument-cpp.md",
+          "fetched": "2026-12-20",
+          "sha256": "765fffd4621e5868e1cb9f63d0914cadebc0a53ce81aff3044bc43f83c5f1835"
+        },
+        {
+          "path": "sdk/guides/instrument-python.md",
+          "url": "https://docs.foxglove.dev/docs/sdk/guides/instrument-python.md",
+          "fetched": "2026-12-20",
+          "sha256": "998c951edab40f47dbf63a1e4dcd05f1c090e6b691685410b0e015ea240de801"
+        },
+        {
+          "path": "sdk/guides/instrument-rust.md",
+          "url": "https://docs.foxglove.dev/docs/sdk/guides/instrument-rust.md",
+          "fetched": "2026-12-20",
+          "sha256": "62c9c2dca80c320e366c1d9dc1b7c164cd2fae8cc5af34d66d6a40978155fdb9"
+        },
+        {
+          "path": "sdk/logging-messages.md",
+          "url": "https://docs.foxglove.dev/docs/sdk/logging-messages.md",
+          "fetched": "2026-12-20",
+          "sha256": "016c2bd551d107bcf5e79d0ec811d80f1f8181607f07c5a82fb249fb0efef424"
+        },
+        {
+          "path": "sdk/schemas.md",
+          "url": "https://docs.foxglove.dev/docs/sdk/schemas.md",
+          "fetched": "2026-12-20",
+          "sha256": "019a67cc55f6ea0877d37491173cf3701a4cdbfb5557175406515230506a6eae"
+        },
+        {
+          "path": "sdk/websocket-server.md",
+          "url": "https://docs.foxglove.dev/docs/sdk/websocket-server.md",
+          "fetched": "2026-12-20",
+          "sha256": "93534ad851b92ae13e417fd3d12f5e8b0550389a419314b564fe8c9ae2fd8459"
+        },
+        {
+          "path": "sdk.md",
+          "url": "https://docs.foxglove.dev/docs/sdk.md",
+          "fetched": "2026-12-20",
+          "sha256": "b0394921d46c62b73e5e856871440682022563c6ef9a594f73004c8fb6838ec6"
+        },
+        {
+          "path": "visualization/panels/teleop.md",
+          "url": "https://docs.foxglove.dev/docs/visualization/panels/teleop.md",
+          "fetched": "2026-12-22",
+          "sha256": "ad1d1b2be04686cada800500465d89f3b9f2d4d1d654f9167cfa3b7919d3e816"
+        },
+        {
+          "path": "visualization/panels/3d.md",
+          "url": "https://docs.foxglove.dev/docs/visualization/panels/3d.md",
+          "fetched": "2026-12-22",
+          "sha256": "07c7f3312c8ddb14d82dc29c6ca147186e7a242a0017b59bdc97bcd9e8759ca4"
+        }
+      ]
+    },
+    "skill-rate": {
+      "sha256": "dd7f64ae8332b82ba323477c1231a600356b20685ef06adca8f95b0cae738395",
+      "version": "v1",
+      "frozen": "2026-12-22",
+      "source": "skill.md v1 plus one Teleop publish rate line, written after seeing l05 fail"
     }
   },
   "agent_tools_note": "2026-12-20: WebFetch and WebSearch removed for all arms, so no arm can read the live web and the docs arm reads the same frozen pages every trial. The harness passes agent_tools to --tools, so this is the exact tool set, not just the pre-approved one (before, WebSearch was still in the agent's tool list). Bash runs in Claude Code's sandbox with no outbound network, so curl can't reach the web either.",
@@ -111,6 +188,10 @@
       "src": "arms/docs-pages",
       "dest": "docs",
       "note": "copied into the docs arm's working dir as ./docs/ before the agent starts; never carried into grading"
+    },
+    "docs-panels": {
+      "src": "arms/docs-panel-pages",
+      "dest": "docs"
     }
   },
   "isolation": {
@@ -122,5 +203,9 @@
     ],
     "grading": "checker runs under sandbox-exec: writes only in the grading temp dir, no signals outside, loopback network only",
     "verified_per_trial": "record.json 'isolation' block, from the stream's init event and the session transcript's instructions attachment"
+  },
+  "experimental_arms": {
+    "docs-panels": "arms/docs.md",
+    "skill-rate": "arms/skill-rate.md"
   }
 }
