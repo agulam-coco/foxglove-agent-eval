@@ -68,4 +68,4 @@ The pages Foxglove's coding agents page links for SDK work did not include the T
 - **Anything about other models or agents.** One model, in one coding agent.
 
 ## Disclosure
-I'm a student looking for a summer 2027 internship. I am not affiliated with Foxglove.
+Independent test. Not affiliated with Foxglove.

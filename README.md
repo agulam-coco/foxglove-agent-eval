@@ -174,7 +174,7 @@ Raw agent transcripts and the code the agents wrote are not included, so the pub
 
 Foxglove's pages aren't included.
 
-This is an independent eval, not affiliated with Foxglove. I'm a student looking for a summer 2027 internship.
+Independent test. Not affiliated with Foxglove.
 
 ## License
 
